@@ -96,35 +96,37 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | Tiket servis |
+| FW2 | Status pengerjaan |
+| FW3 | Masa garansi |
 
 ### 5.2 Pohon masalah
 
-Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini adalah batas minimum.
+Pohon berikut disusun berdasarkan satu wawancara awal dengan pemilik sekaligus teknisi Servis HP. Karena data lapangan baru berasal dari satu narasumber, cabang dan pemecahan masalah ini masih bersifat awal dan belum tervalidasi oleh tiga narasumber.
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Pelanggan dirugikan ketika ingin mengetahui perkembangan perbaikan HP yang dititipkan, terutama sebelum waktu estimasi pengambilan"]
+    R --> A["1. Penerimaan HP untuk diservis"]
+    R --> B["2. Pemantauan pengerjaan HP"]
+    R --> C["3. Penyelesaian servis dan garansi"]
+    A --> A1["1.1 Mengidentifikasi pelanggan"]
+    A --> A2["1.2 Mencatat keluhan dan penerimaan HP"]
+    A1 --> A11["1.1.1 Membuat tiket servis berisi nomor tiket dan data pelanggan (FW1)"]
+    B --> B1["2.1 Mengetahui posisi pengerjaan HP"]
+    B --> B2["2.2 Menyampaikan perkembangan servis"]
+    B1 --> B11["2.1.1 Memperbarui status pengerjaan agar dapat dilacak dengan nomor tiket (FW2 dan Bonus)"]
+    C --> C1["3.1 Menyerahkan HP yang selesai diperbaiki"]
+    C --> C2["3.2 Menentukan masa garansi servis"]
+    C2 --> C21["3.2.1 Mencatat tanggal pengambilan sebagai awal garansi satu minggu (FW3)"]
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. Penerimaan HP untuk diservis | N1, pertanyaan 1: pemilik menanyakan nama, nomor telepon, dan kerusakan HP. N1, pertanyaan 2: pemilik tidak memberikan nota atau tanda terima. |
+| 2. Pemantauan pengerjaan HP | N1, pertanyaan 3: HP yang sudah selesai diletakkan terpisah dari HP yang belum atau sedang diperbaiki. N1, pertanyaan 4: pemilik menyampaikan estimasi hari pengambilan, tetapi tidak rutin memberikan pembaruan status. |
+| 3. Penyelesaian servis dan garansi | N1, pertanyaan 5: pemilik memberikan garansi satu minggu yang dihitung sejak pelanggan mengambil HP. |
+
+**Catatan keterbatasan bukti:** N1 adalah satu-satunya narasumber yang telah diwawancarai. Kode bukti di atas menunjukkan bahwa cabang pohon memiliki dasar dari jawaban N1, tetapi belum dapat dianggap sebagai pola yang tervalidasi dari beberapa narasumber.

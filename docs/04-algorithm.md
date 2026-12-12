@@ -139,52 +139,193 @@ Output: `janjiAmbil` = **Senin**.
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
+### FW1 · Tiket servis
 
-### FW1 · `<isi: nama fitur>`
-
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `namaPelanggan` (teks), `noTelepon` (teks), `keluhan` (teks), `tanggalMasuk` (tanggal), `estimasiSelesai` (tanggal).
+**Output:** data `TIKET_SERVIS` tersimpan dengan `noTiket` unik; atau pesan galat jika data wajib kosong atau nomor tiket gagal dibuat.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> I["Masukkan namaPelanggan, noTelepon, keluhan, tanggalMasuk, estimasiSelesai"]
+    I --> D{"Semua data wajib terisi dan valid?"}
+    D -- "Ya" --> A["Buat noTiket unik dan set statusPengerjaan = Menunggu"]
+    A --> B["Simpan data TIKET_SERVIS"]
+    B --> O["Tampilkan nomor tiket kepada petugas"]
+    D -- "Tidak" --> E["Tampilkan galat: Lengkapi data servis dengan benar"]
+    O --> X(["Selesai"])
+    E --> X
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+BUAT_TIKET_SERVIS(namaPelanggan, noTelepon, keluhan, tanggalMasuk, estimasiSelesai)
+  JIKA namaPelanggan kosong ATAU noTelepon kosong ATAU keluhan kosong
+     ATAU tanggalMasuk kosong ATAU estimasiSelesai kosong
+     ATAU noTelepon bukan format nomor telepon
+     ATAU estimasiSelesai lebih awal dari tanggalMasuk MAKA
+    KEMBALIKAN galat "Lengkapi data servis dengan benar"
+  noTiket ← BUAT_NOMOR_TIKET_UNIK()
+  statusPengerjaan ← "Menunggu"
+  SIMPAN TIKET_SERVIS(noTiket, namaPelanggan, noTelepon, keluhan,
+                      tanggalMasuk, statusPengerjaan, estimasiSelesai)
+  KEMBALIKAN noTiket
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | `noTelepon` atau `keluhan` kosong | Sistem menolak penyimpanan dan menampilkan pesan galat; tiket tidak dibuat. | FW1; data pelanggan dan kerusakan ditanyakan N1, pertanyaan 1. |
+| K2 | `estimasiSelesai` lebih awal dari `tanggalMasuk` | Sistem menolak data dan meminta tanggal estimasi diperbaiki. | Aturan validasi rancangan agar estimasi tidak mendahului tanggal masuk. |
+| K3 | Nomor tiket yang akan dibuat sudah pernah digunakan | Sistem membuat nomor lain sampai unik; data lama tidak ditimpa. | FW1 dan kebutuhan nomor tiket untuk Bonus. |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · Status pengerjaan
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** `noTiket` (teks), `statusPengerjaan` (teks; nilai rancangan: `Menunggu`, `Dikerjakan`, `Selesai`, `Diambil`).
+**Output:** status pada tiket diperbarui dan dapat ditampilkan pada halaman pelacakan; atau pesan galat jika tiket tidak ditemukan atau status tidak valid.
 
-### FW3 · `<isi: nama fitur>`
+**Flowchart**
 
-`<isi: salin empat bagian seperti FW1>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Masukkan noTiket dan statusPengerjaan baru"]
+    I --> D{"Tiket ditemukan dan status termasuk pilihan yang diizinkan?"}
+    D -- "Ya" --> A["Perbarui statusPengerjaan pada TIKET_SERVIS"]
+    A --> B["Simpan perubahan status"]
+    B --> O["Tampilkan status terbaru"]
+    D -- "Tidak" --> E["Tampilkan galat: Tiket tidak ditemukan atau status tidak valid"]
+    O --> X(["Selesai"])
+    E --> X
+```
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+**Pseudocode**
 
-Input yang dicoba: `<isi>`
+```text
+PERBARUI_STATUS(noTiket, statusPengerjaan)
+  daftarStatus ← ["Menunggu", "Dikerjakan", "Selesai", "Diambil"]
+  JIKA TIKET_SERVIS dengan noTiket tidak ditemukan
+     ATAU statusPengerjaan tidak ada dalam daftarStatus MAKA
+    KEMBALIKAN galat "Tiket tidak ditemukan atau status tidak valid"
+  TIKET_SERVIS[noTiket].statusPengerjaan ← statusPengerjaan
+  SIMPAN perubahan TIKET_SERVIS[noTiket]
+  KEMBALIKAN statusPengerjaan
+```
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K4 | `noTiket` tidak terdaftar | Sistem tidak mengubah data dan menampilkan pesan tiket tidak ditemukan. | FW2 dan Bonus menggunakan nomor tiket sebagai pencarian. |
+| K5 | Status diisi selain `Menunggu`, `Dikerjakan`, `Selesai`, atau `Diambil` | Sistem menolak perubahan dan meminta status yang valid. | Pilihan status merupakan aturan rancangan aplikasi. |
+
+**Catatan:** Nama dan urutan status di atas adalah rancangan awal aplikasi, bukan kutipan atau ketentuan yang sudah dikonfirmasi oleh narasumber.
+
+### FW3 · Masa garansi
+
+**Input:** `noTiket` (teks), `tanggalPickup` (tanggal).
+**Output:** data `GARANSI_SERVIS` tersimpan dengan `tanggalMulai`, `tanggalAkhir`, dan `durasiHari`; atau pesan galat jika tiket tidak ditemukan atau tanggal pengambilan tidak valid.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Masukkan noTiket dan tanggalPickup"]
+    I --> D{"Tiket ditemukan dan tanggalPickup valid?"}
+    D -- "Ya" --> A["Set tanggalMulai = tanggalPickup dan durasiHari = 7"]
+    A --> B["Hitung tanggalAkhir = tanggalMulai + 7 hari"]
+    B --> C["Buat noGaransi unik dan simpan GARANSI_SERVIS"]
+    C --> O["Tampilkan informasi masa garansi"]
+    D -- "Tidak" --> E["Tampilkan galat: Tiket atau tanggal pengambilan tidak valid"]
+    O --> X(["Selesai"])
+    E --> X
+```
+
+**Pseudocode**
+
+```text
+BUAT_GARANSI(noTiket, tanggalPickup)
+  JIKA TIKET_SERVIS dengan noTiket tidak ditemukan
+     ATAU tanggalPickup kosong
+     ATAU tanggalPickup lebih awal dari TIKET_SERVIS[noTiket].tanggalMasuk MAKA
+    KEMBALIKAN galat "Tiket atau tanggal pengambilan tidak valid"
+  tanggalMulai ← tanggalPickup
+  durasiHari ← 7
+  tanggalAkhir ← tanggalMulai + durasiHari hari
+  noGaransi ← BUAT_NOMOR_GARANSI_UNIK()
+  SIMPAN GARANSI_SERVIS(noGaransi, noTiket, tanggalMulai,
+                        tanggalAkhir, durasiHari)
+  TIKET_SERVIS[noTiket].tanggalPickup ← tanggalPickup
+  TIKET_SERVIS[noTiket].statusPengerjaan ← "Diambil"
+  KEMBALIKAN (noGaransi, tanggalMulai, tanggalAkhir, durasiHari)
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K6 | `tanggalPickup` kosong | Sistem tidak membuat data garansi dan menampilkan pesan galat. | FW3; N1, pertanyaan 5 menyebut garansi dihitung sejak pelanggan mengambil HP. |
+| K7 | `tanggalPickup` lebih awal dari `tanggalMasuk` | Sistem menolak tanggal pengambilan yang tidak masuk akal. | Aturan validasi rancangan. |
+| K8 | Pengambilan terjadi pada akhir bulan atau akhir tahun | Perhitungan tujuh hari kalender tetap menghasilkan tanggal yang benar pada bulan/tahun berikutnya. | Aturan durasi tujuh hari pada rancangan berdasarkan N1, pertanyaan 5. |
+
+**Catatan aturan garansi:** N1 menyebut garansi satu minggu sejak HP diambil. Untuk algoritma awal ini, satu minggu ditafsirkan sebagai tujuh hari kalender dan `tanggalAkhir` dihitung dengan menambahkan tujuh hari pada `tanggalMulai`. Cara menghitung batas hari terakhir perlu dikonfirmasi kepada pemilik sebelum aplikasi digunakan sungguhan.
+
+### Tantangan Bonus · Halaman lacak status pakai nomor tiket
+
+**Input:** `noTiket` (teks).
+**Output:** informasi `noTiket`, `statusPengerjaan`, dan `estimasiSelesai` yang boleh dilihat pelanggan; atau pesan bahwa tiket tidak ditemukan.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Pelanggan memasukkan noTiket"]
+    I --> D{"Tiket ditemukan?"}
+    D -- "Ya" --> A["Ambil statusPengerjaan dan estimasiSelesai"]
+    A --> O["Tampilkan informasi status servis"]
+    D -- "Tidak" --> E["Tampilkan pesan: Nomor tiket tidak ditemukan"]
+    O --> X(["Selesai"])
+    E --> X
+```
+
+**Pseudocode**
+
+```text
+LACAK_TIKET(noTiket)
+  JIKA noTiket kosong MAKA
+    KEMBALIKAN galat "Masukkan nomor tiket"
+  JIKA TIKET_SERVIS dengan noTiket tidak ditemukan MAKA
+    KEMBALIKAN galat "Nomor tiket tidak ditemukan"
+  KEMBALIKAN (noTiket, TIKET_SERVIS[noTiket].statusPengerjaan,
+              TIKET_SERVIS[noTiket].estimasiSelesai)
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K9 | Pelanggan memasukkan nomor tiket kosong atau salah | Sistem menampilkan pesan yang sesuai dan tidak menampilkan data tiket lain. | Bonus: pelacakan memakai nomor tiket. |
+
+### Uji tangan: FW2 · Status pengerjaan
+
+FW2 dipilih untuk uji tangan karena perubahan status menjadi informasi utama yang akan dibaca pelanggan melalui fitur Bonus.
+
+Input yang dicoba:
+- `noTiket` = `SRV-0001`
+- Data tiket sudah ada dan memiliki `statusPengerjaan` = `Menunggu`
+- Status baru = `Dikerjakan`
+
+| Langkah | Pemeriksaan/proses | Hasil |
 |---|---|---|
-| `<isi>` | | |
+| 1 | Terima `noTiket` dan status baru | `SRV-0001`, `Dikerjakan` |
+| 2 | Cari `SRV-0001` pada `TIKET_SERVIS` | Tiket ditemukan |
+| 3 | Periksa apakah `Dikerjakan` ada dalam `daftarStatus` | Ya |
+| 4 | Ubah `statusPengerjaan` pada tiket | `Dikerjakan` |
+| 5 | Simpan perubahan | Data tiket tersimpan |
+| 6 | Kembalikan hasil | `Dikerjakan` |
 
-Output: `<isi>`
+Output: status tiket `SRV-0001` berhasil diperbarui dari `Menunggu` menjadi `Dikerjakan`.
+
+**Catatan uji tangan:** Contoh nomor tiket dan status di atas adalah data simulasi untuk menguji langkah algoritma, bukan transaksi nyata dari narasumber.

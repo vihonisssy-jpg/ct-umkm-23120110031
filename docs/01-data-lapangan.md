@@ -139,102 +139,53 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+A (narasumber) — data yang tersedia saat ini baru berasal dari satu narasumber (N1). Jalur A belum memenuhi minimum dosen yang mensyaratkan 3 narasumber.
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Sumber: wawancara dengan pemilik usaha servis HP skala kecil di Medan.  
+Tanggal: 12 Desember 2026.  
+Cara: tanya jawab melalui WhatsApp.  
+Izin penggunaan jawaban untuk tugas kuliah dan repo publik: belum dikonfirmasi; perlu meminta persetujuan narasumber sebelum informasi dipublikasikan.  
+Catatan privasi: nama usaha, nama pemilik, nomor telepon, dan identitas pelanggan tidak dicantumkan.
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+### 5.3A Narasumber (Jalur A)
 
 #### N1
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Pemilik sekaligus teknisi usaha servis HP |
+| Hubungan dengan kasus | Menjalankan usaha servis HP skala kecil; terlibat langsung dalam penerimaan HP, pengerjaan, penyerahan, dan garansi servis |
+| Cara dan lama | Chat melalui WhatsApp pada 12 Desember 2026; durasi tidak dicatat |
+| Izin | Belum dikonfirmasi untuk penggunaan jawaban pada tugas dan repo publik |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Kalau ada pelanggan datang membawa HP untuk diperbaiki, bagaimana biasanya Abang mencatat data pelanggan dan kerusakan HP tersebut? | Menanyakan nama dan nomor telepon pelanggan, lalu menanyakan kerusakan HP. |
+| 2 | Apakah Abang memberikan nota atau tanda terima kepada pelanggan setelah HP diserahkan? Kalau iya, informasi apa saja yang dicatat? | Tidak memberikan nota atau tanda terima. Setelah HP selesai diperbaiki, HP diberikan kepada pelanggan dan pemilik meminta pembayaran. |
+| 3 | Bagaimana Abang mengingat HP pelanggan yang masih dalam proses perbaikan dan yang sudah selesai? | Memisahkan lokasi penyimpanan. HP yang sudah selesai diletakkan di tempat lain, sedangkan HP yang belum atau sedang diperbaiki diletakkan dekat meja kerja. |
+| 4 | Bagaimana cara Abang memberi tahu pelanggan mengenai perkembangan atau status perbaikan HP mereka? | Tidak rutin memberikan pembaruan. Saat pelanggan menyerahkan HP, pemilik menyampaikan perkiraan hari HP dapat diambil. |
+| 5 | Apakah Abang memberikan garansi setelah HP selesai diperbaiki? Bagaimana cara mencatat dan menentukan masa garansinya? | Memberikan garansi selama satu minggu, dihitung sejak pelanggan mengambil HP. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Saya memisahkan letaknya, jika HP sudah diperbaiki akan saya taro ditempat lain, yang belum diperbaiki atau yang sedang proses perbaikan akan saya letakkan dekat meja yang biasa saya gunnakan untuk memperbaiki hp."
 
 #### N2
 
-| | |
-|---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
-
-| No | Pertanyaan | Jawaban ringkas |
-|---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
-
-Kutipan langsung: "`<isi>`"
+Belum diwawancarai. Tidak ada data atau kutipan untuk N2.
 
 #### N3
 
-| | |
-|---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
-
-| No | Pertanyaan | Jawaban ringkas |
-|---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
-
-Kutipan langsung: "`<isi>`"
-
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+Belum diwawancarai. Tidak ada data atau kutipan untuk N3.
 
 ### 5.4 Temuan awal
 
+Temuan berikut merupakan pengamatan awal dari jawaban N1 saja, belum merupakan pola yang dapat digeneralisasi.
+
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | Pada proses penerimaan servis yang dijelaskan N1, informasi pelanggan dan kerusakan ditanyakan secara langsung, tetapi tidak disebutkan adanya tiket atau tanda terima tertulis untuk pelanggan. | N1, pertanyaan 1 dan 2 |
+| TA2 | N1 membedakan HP yang selesai dan yang belum atau sedang diperbaiki berdasarkan lokasi peletakan fisik. | N1, pertanyaan 3 dan kutipan langsung |
+| TA3 | N1 tidak rutin mengirim pembaruan status; perkiraan hari pengambilan disampaikan saat HP diserahkan. | N1, pertanyaan 4 |
+| TA4 | Garansi yang diberikan N1 berlangsung satu minggu dan mulai dihitung sejak pelanggan mengambil HP. | N1, pertanyaan 5 |
+

@@ -1,4 +1,4 @@
-# `<isi: nama UMKM>`: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
+# Servis HP: Tiket Servis Digital
 
 > [!IMPORTANT]
 > **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
@@ -11,9 +11,9 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 
 | | |
 |---|---|
-| NIM | `<isi: NIM>` |
-| Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
-| Repo | `https://github.com/<isi: username>/ct-umkm-<isi: NIM>` |
+| NIM | `23120110031` |
+| Nama panggilan (opsional) | `—` |
+| Repo | `https://github.com/vihonisssy-jpg/ct-umkm-23120110031` |
 
 ## 2. Kasus
 
@@ -21,24 +21,26 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `<isi: nomor>` |
-| Jenis UMKM | `<isi: jenis UMKM dari bank kasus>` |
-| Kelompok kasus | `<isi: misalnya Antrean & status order>` |
-| Masalah utama (bank kasus) | `<isi: salin persis>` |
-| Masalah utama (kalimatku) | `<isi: satu kalimat yang menyebut siapa yang rugi dan kapan masalah itu terjadi>` |
-| Tantangan Bonus | `<isi: salin dari bank kasus>` |
+| Nomor kasus | `26` |
+| Jenis UMKM | `Servis HP` |
+| Kelompok kasus | `Antrean & status order` |
+| Masalah utama (bank kasus) | `Pelanggan tidak tahu status perbaikan HP-nya` |
+| Masalah utama (kalimatku) | `Pelanggan kesulitan mengetahui perkembangan perbaikan HP yang dititipkan karena belum menerima tiket servis dan belum memiliki cara untuk memeriksa status pengerjaan secara mandiri.` |
+| Tantangan Bonus | `Halaman lacak status pakai nomor tiket` |
 
 ## 3. Data lapangan: rencana dan realisasi
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: `Narasumber (Jalur A; baru 1 dari minimal 3 narasumber)`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
+| N1 | Pemilik sekaligus teknisi usaha servis HP | Pelaku usaha yang menjalankan dan menangani perbaikan HP | Wawancara melalui WhatsApp, 12 Desember 2026 | Selesai; 5 pertanyaan. Rincian jawaban ada di `docs/01-data-lapangan.md`. |
+| N2 | Belum diwawancarai | Belum ada data narasumber kedua | Belum dilakukan | Belum dilakukan |
+| N3 | Belum diwawancarai | Belum ada data narasumber ketiga | Belum dilakukan | Belum dilakukan |
+
+**Catatan kelengkapan:** Jalur narasumber mensyaratkan minimal 3 narasumber. Saat ini baru 1 narasumber yang diwawancarai, sehingga persyaratan minimum data lapangan belum terpenuhi. N2 dan N3 sengaja tidak diisi dengan data rekaan.
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
@@ -69,16 +71,13 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `<isi: butir pertama Fitur Wajib>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `<isi: butir kedua>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** `<isi: butir ketiga>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `<isi: Tantangan Bonus, opsional>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW1** Tiket servis · Status: `Belum` · Kasus uji: `Belum diuji`
+- [ ] **FW2** Status pengerjaan · Status: `Belum` · Kasus uji: `Belum diuji`
+- [ ] **FW3** Masa garansi · Status: `Belum` · Kasus uji: `Belum diuji`
+- [ ] **Bonus** Halaman lacak status pakai nomor tiket · Status: `Belum` · Kasus uji: `Belum diuji`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
 
-Contoh satu baris yang sudah selesai (kasus netral, bukan dari bank kasus). Hapus contoh ini setelah kamu paham formatnya:
-
-- [x] **FW1** Tiket servis bernomor · Status: `Teruji` · Kasus uji: `U01, U06`
 
 ## 6. Cara menjalankan di komputer sendiri
 
@@ -208,12 +207,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `ChatGPT` |
+| Saya pakai untuk | `Membantu menyusun dan memeriksa dokumen blueprint, pohon masalah, pola/model data, flowchart, pseudocode, serta rencana pengujian.` |
+| Tidak saya pakai untuk | `Mengarang jawaban narasumber, membuat data transaksi palsu, atau mengaku telah menjalankan pengujian yang belum dilakukan.` |
+| Jumlah entri journal / kesalahan AI ditemukan | `5 entri PTS / 3 kesalahan AI dikoreksi (J01, J03, J05); lihat docs/prompt-journal.md.` |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+**Pernyataan (draf untuk diperiksa dan disetujui sebelum commit):** `Saya menggunakan ChatGPT sebagai alat bantu penyusunan dan pemeriksaan dokumen. Saya tetap memeriksa kesesuaian isi dengan data lapangan, memperbaiki kesalahan yang ditemukan, dan bertanggung jawab memahami serta menjelaskan rancangan proyek ini sendiri.`
 
 ## 12. Privasi
 

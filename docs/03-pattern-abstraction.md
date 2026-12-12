@@ -126,46 +126,65 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Pola
 
+**Catatan:** Seluruh hitungan di bawah berasal dari satu wawancara (N1), sehingga penyebutnya adalah satu narasumber. Ini merupakan temuan awal, belum pola yang tervalidasi dari sampel yang memenuhi ketentuan minimal tiga narasumber.
+
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Pada proses penerimaan servis yang dijelaskan N1, pemilik menanyakan identitas kontak dan kerusakan HP, tetapi tidak memberikan nota atau tanda terima kepada pelanggan. | 1 dari 1 narasumber menyatakan tidak memberikan nota/tanda terima. | N1, pertanyaan 1, N1, pertanyaan 2 | Sistem perlu membuat tiket servis dengan nomor unik dan menyimpan data pelanggan serta keluhan HP (FW1). |
+| P2 | N1 mengingat posisi pengerjaan dengan memisahkan letak HP yang selesai dan HP yang belum/sedang dikerjakan. N1 juga menyatakan tidak rutin memberi pembaruan status kepada pelanggan. | 1 dari 1 narasumber menggunakan pemisahan tempat untuk membedakan pengerjaan; 1 dari 1 narasumber tidak rutin memberi pembaruan status. | N1, pertanyaan 3, N1, pertanyaan 4 | Sistem perlu menyediakan status pengerjaan yang dapat diperbarui dan halaman pelacakan menggunakan nomor tiket (FW2 dan Bonus). |
+| P3 | N1 memberikan garansi servis selama satu minggu dan menghitung awal masa garansi sejak pelanggan mengambil HP. | 1 dari 1 narasumber memberikan garansi satu minggu yang dimulai saat pengambilan HP. | N1, pertanyaan 5 | Sistem perlu menyimpan tanggal pengambilan sebagai tanggal mulai garansi serta menghitung tanggal akhir garansi (FW3). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
+Model data awal untuk mendukung tiket servis, status pengerjaan, pelacakan nomor tiket, dan masa garansi.
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    TIKET_SERVIS ||--o| GARANSI_SERVIS : "memiliki"
+    TIKET_SERVIS {
+        string noTiket PK
+        string namaPelanggan
+        string noTelepon
+        string keluhan
+        date tanggalMasuk
+        string statusPengerjaan
+        date estimasiSelesai
+        date tanggalPickup
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    GARANSI_SERVIS {
+        string noGaransi PK
+        string noTiket FK
+        date tanggalMulai
+        date tanggalAkhir
+        int durasiHari
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas: satu tiket servis dapat memiliki nol atau satu data garansi servis; setiap data garansi terkait dengan tepat satu tiket servis. Garansi dibuat ketika HP selesai diperbaiki dan diambil pelanggan.
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| TIKET_SERVIS | `noTiket` (PK) | teks | `SRV-0001` | FW1, Bonus, P1, P2 |
+| TIKET_SERVIS | `namaPelanggan` | teks | `Pelanggan A` (contoh, bukan data narasumber) | FW1 |
+| TIKET_SERVIS | `noTelepon` | teks | `08xxxxxxxxxx` (disamarkan) | FW1 |
+| TIKET_SERVIS | `keluhan` | teks | `HP tidak dapat mengisi daya` (contoh) | FW1 |
+| TIKET_SERVIS | `tanggalMasuk` | tanggal | `2026-12-12` (contoh format) | FW1, FW2 |
+| TIKET_SERVIS | `statusPengerjaan` | teks | `Menunggu` (pilihan status ditetapkan pada rancangan aplikasi) | FW2, Bonus, P2 |
+| TIKET_SERVIS | `estimasiSelesai` | tanggal | `2026-12-14` (contoh format) | FW2 |
+| TIKET_SERVIS | `tanggalPickup` | tanggal | `2026-12-14` (contoh format) | FW3, P3 |
+| GARANSI_SERVIS | `noGaransi` (PK) | teks | `GAR-0001` | FW3 |
+| GARANSI_SERVIS | `noTiket` (FK) | teks | `SRV-0001` | FW3 |
+| GARANSI_SERVIS | `tanggalMulai` | tanggal | `2026-12-14` (tanggal pickup, contoh) | FW3, P3 |
+| GARANSI_SERVIS | `tanggalAkhir` | tanggal | `2026-12-21` (tujuh hari setelah tanggal mulai, contoh) | FW3 |
+| GARANSI_SERVIS | `durasiHari` | angka | `7` | FW3, P3 |
+
+**Catatan model:** Contoh nomor, nama, keluhan, dan tanggal pada tabel adalah contoh rancangan, bukan transaksi nyata dari narasumber. Pilihan status pengerjaan dan aturan perhitungan tanggal akhir garansi perlu dikonfirmasi atau ditetapkan secara eksplisit pada tahap perancangan. Data wawancara hanya memastikan bahwa garansi diberikan selama satu minggu sejak HP diambil.
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Foto pribadi pelanggan atau isi data di dalam HP | Tidak disebut sebagai kebutuhan pada jawaban N1 dan tidak diperlukan untuk menjalankan FW1, FW2, FW3, atau Bonus. Menyimpan data tersebut juga menambah risiko privasi. |
+| Merek, model, dan IMEI HP sebagai atribut wajib | N1 hanya menyebut menanyakan nama, nomor telepon, dan kerusakan HP (N1, pertanyaan 1). Belum ada bukti bahwa merek, model, atau IMEI dibutuhkan oleh fitur wajib. Atribut ini dapat dipertimbangkan kembali jika hasil pengumpulan data berikutnya menunjukkan kebutuhan. |
+| Riwayat pembayaran dan metode pembayaran | N1 menyatakan pelanggan membayar ketika mengambil HP (N1, pertanyaan 2), tetapi tidak ada fitur wajib atau Bonus yang meminta pencatatan rincian pembayaran. Karena itu, rincian pembayaran tidak dimasukkan ke model data awal. |
+| Notifikasi otomatis melalui WhatsApp/SMS | N1 menyampaikan estimasi hari pengambilan, tetapi tidak rutin memberikan pembaruan status (N1, pertanyaan 4). Kasus mewajibkan tiket, status, dan garansi serta Bonus halaman pelacakan nomor tiket; pengiriman notifikasi otomatis belum menjadi kebutuhan yang didukung data atau daftar fitur. |
